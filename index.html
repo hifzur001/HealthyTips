@@ -1,0 +1,2840 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Healthy Tips — Live Better Every Day</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css"
+		/>
+		<style>
+			:root {
+				--bg: #060b08;
+				--bg2: #091209;
+				--glass: rgba(15, 30, 18, 0.55);
+				--glass2: rgba(20, 40, 24, 0.8);
+				--green: #3ddc84;
+				--green2: #2ecc71;
+				--green3: #1a6b3a;
+				--gold: #f5c842;
+				--text: #eef5f0;
+				--text2: #8fb898;
+				--text3: #5a7a62;
+				--border: rgba(61, 220, 132, 0.12);
+				--border2: rgba(61, 220, 132, 0.28);
+				--glow: 0 0 40px rgba(61, 220, 132, 0.12);
+				--glow2: 0 0 80px rgba(61, 220, 132, 0.2);
+			}
+			*,
+			*::before,
+			*::after {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+				scroll-padding-top: 90px;
+			}
+			body {
+				background: var(--bg);
+				color: var(--text);
+				font-family: 'Outfit', sans-serif;
+				overflow-x: hidden;
+				cursor: none;
+				line-height: 1.6;
+			}
+			::-webkit-scrollbar {
+				width: 4px;
+			}
+			::-webkit-scrollbar-track {
+				background: var(--bg2);
+			}
+			::-webkit-scrollbar-thumb {
+				background: var(--green3);
+				border-radius: 2px;
+			}
+			/* CURSOR */
+			#cur {
+				width: 10px;
+				height: 10px;
+				background: var(--green);
+				border-radius: 50%;
+				position: fixed;
+				pointer-events: none;
+				z-index: 9999;
+				transform: translate(-50%, -50%);
+				mix-blend-mode: screen;
+				transition:
+					width 0.2s,
+					height 0.2s;
+			}
+			#cur2 {
+				width: 32px;
+				height: 32px;
+				border: 1.5px solid rgba(61, 220, 132, 0.45);
+				border-radius: 50%;
+				position: fixed;
+				pointer-events: none;
+				z-index: 9998;
+				transform: translate(-50%, -50%);
+				transition: all 0.12s ease;
+			}
+			/* NOISE */
+			body::before {
+				content: '';
+				position: fixed;
+				inset: 0;
+				z-index: 1;
+				pointer-events: none;
+				background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+				opacity: 0.5;
+			}
+			/* PARTICLES */
+			#particles {
+				position: fixed;
+				inset: 0;
+				z-index: 0;
+				pointer-events: none;
+				overflow: hidden;
+			}
+			.pt {
+				position: absolute;
+				border-radius: 50%;
+				animation: rise linear infinite;
+			}
+			@keyframes rise {
+				0% {
+					transform: translateY(105vh);
+					opacity: 0;
+				}
+				5% {
+					opacity: 1;
+				}
+				90% {
+					opacity: 0.3;
+				}
+				100% {
+					transform: translateY(-5vh);
+					opacity: 0;
+				}
+			}
+			/* NAV */
+			nav {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 200;
+				padding: 0 48px;
+				height: 68px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				background: rgba(6, 11, 8, 0.75);
+				backdrop-filter: blur(24px) saturate(1.5);
+				border-bottom: 1px solid var(--border);
+				transition:
+					background 0.4s,
+					box-shadow 0.4s;
+			}
+			nav.scrolled {
+				background: rgba(6, 11, 8, 0.96);
+				box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+			}
+			.nav-logo {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 1.55rem;
+				font-weight: 700;
+				color: var(--text);
+				text-decoration: none;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+			.nav-logo span {
+				color: var(--green);
+			}
+			.nav-links {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				list-style: none;
+			}
+			.nav-links a {
+				color: var(--text2);
+				text-decoration: none;
+				font-size: 0.78rem;
+				font-weight: 500;
+				letter-spacing: 0.8px;
+				text-transform: uppercase;
+				padding: 7px 15px;
+				border-radius: 7px;
+				transition: all 0.25s;
+				position: relative;
+			}
+			.nav-links a.active,
+			.nav-links a:hover {
+				color: var(--green);
+				background: rgba(61, 220, 132, 0.08);
+			}
+			.nav-links a.active::after {
+				content: '';
+				position: absolute;
+				bottom: -1px;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 18px;
+				height: 2px;
+				background: var(--green);
+				border-radius: 1px;
+			}
+			/* HERO */
+			#hero {
+				min-height: 100vh;
+				display: grid;
+				grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+				align-items: center;
+				gap: 56px;
+				padding: 126px 48px 88px;
+				max-width: 1400px;
+				margin: 0 auto;
+				position: relative;
+				z-index: 2;
+				overflow: hidden;
+			}
+			.hero-glow {
+				position: absolute;
+				top: 48%;
+				left: 58%;
+				transform: translate(-50%, -50%);
+				width: 760px;
+				height: 760px;
+				background: radial-gradient(
+					circle,
+					rgba(61, 220, 132, 0.07) 0%,
+					transparent 65%
+				);
+				pointer-events: none;
+			}
+			.hero-copy {
+				position: relative;
+				z-index: 1;
+				max-width: 640px;
+			}
+			.hero-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				background: rgba(61, 220, 132, 0.08);
+				border: 1px solid var(--border2);
+				padding: 7px 22px;
+				border-radius: 50px;
+				font-size: 0.7rem;
+				color: var(--green);
+				letter-spacing: 2.5px;
+				text-transform: uppercase;
+				margin-bottom: 30px;
+				animation: fadeUp 0.9s ease forwards;
+				opacity: 0;
+			}
+			.hero h1 {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: clamp(3.7rem, 7vw, 7rem);
+				font-weight: 700;
+				line-height: 0.96;
+				margin-bottom: 24px;
+				animation: fadeUp 0.9s 0.15s ease forwards;
+				opacity: 0;
+				letter-spacing: -1.6px;
+			}
+			.hero h1 .l2 {
+				color: var(--green);
+				display: block;
+				font-style: italic;
+			}
+			.hero p {
+				font-size: 1.06rem;
+				color: var(--text2);
+				line-height: 1.85;
+				max-width: 560px;
+				margin: 0 0 34px;
+				animation: fadeUp 0.9s 0.3s ease forwards;
+				opacity: 0;
+			}
+			.hero-cta {
+				display: flex;
+				gap: 14px;
+				justify-content: flex-start;
+				flex-wrap: wrap;
+				animation: fadeUp 0.9s 0.45s ease forwards;
+				opacity: 0;
+				margin-bottom: 26px;
+			}
+			.hero-points {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				animation: fadeUp 0.9s 0.58s ease forwards;
+				opacity: 0;
+			}
+			.hero-points span {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 10px 14px;
+				background: rgba(12, 24, 15, 0.78);
+				border: 1px solid var(--border);
+				border-radius: 999px;
+				color: var(--text2);
+				font-size: 0.78rem;
+				letter-spacing: 0.3px;
+			}
+			.hero-points span::before {
+				content: '';
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background: var(--green);
+				box-shadow: 0 0 12px rgba(61, 220, 132, 0.55);
+			}
+			.hero-visual {
+				position: relative;
+				z-index: 1;
+				display: grid;
+				gap: 18px;
+				animation: fadeUp 1s 0.3s ease forwards;
+				opacity: 0;
+			}
+			.hero-panel {
+				position: relative;
+				overflow: hidden;
+				border-radius: 28px;
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				background: linear-gradient(
+					160deg,
+					rgba(16, 32, 20, 0.88),
+					rgba(9, 18, 12, 0.96)
+				);
+				box-shadow:
+					0 32px 80px rgba(0, 0, 0, 0.42),
+					0 0 0 1px rgba(61, 220, 132, 0.08);
+			}
+			.hero-panel-main {
+				min-height: 470px;
+				padding: 24px;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end;
+			}
+			.hero-panel-main::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					linear-gradient(
+						180deg,
+						rgba(5, 10, 7, 0.06) 0%,
+						rgba(5, 10, 7, 0.7) 78%,
+						rgba(5, 10, 7, 0.92) 100%
+					),
+					url('https://picsum.photos/id/1011/900/1100') center/cover
+						no-repeat;
+				transform: scale(1.02);
+			}
+			.hero-panel-main::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					135deg,
+					rgba(61, 220, 132, 0.16),
+					transparent 45%
+				);
+			}
+			.hero-spot,
+			.hero-mini {
+				position: relative;
+				z-index: 1;
+			}
+			.hero-spot {
+				max-width: 360px;
+			}
+			.hero-spot-tag {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				margin-bottom: 14px;
+				padding: 8px 14px;
+				background: rgba(6, 11, 8, 0.58);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				border-radius: 999px;
+				font-size: 0.7rem;
+				letter-spacing: 1.8px;
+				text-transform: uppercase;
+				color: #dff8e9;
+			}
+			.hero-spot-title {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: clamp(2rem, 3vw, 3rem);
+				line-height: 1;
+				margin-bottom: 10px;
+			}
+			.hero-spot p {
+				color: rgba(238, 245, 240, 0.82);
+				font-size: 0.92rem;
+				max-width: 320px;
+			}
+			.hero-mini-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 18px;
+			}
+			.hero-mini {
+				padding: 18px 18px 16px;
+				min-height: 142px;
+				backdrop-filter: blur(16px);
+			}
+			.hero-mini-label {
+				font-size: 0.68rem;
+				letter-spacing: 1.8px;
+				text-transform: uppercase;
+				color: var(--green);
+				margin-bottom: 10px;
+			}
+			.hero-mini strong {
+				display: block;
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 1.5rem;
+				line-height: 1;
+				margin-bottom: 8px;
+			}
+			.hero-mini p {
+				color: var(--text2);
+				font-size: 0.82rem;
+				line-height: 1.6;
+			}
+			.btn {
+				padding: 13px 28px;
+				border-radius: 8px;
+				font-weight: 600;
+				font-size: 0.88rem;
+				text-decoration: none;
+				transition: all 0.3s;
+				border: none;
+				cursor: none;
+				font-family: 'Outfit', sans-serif;
+			}
+			.btn-g {
+				background: var(--green);
+				color: #000;
+			}
+			.btn-g:hover {
+				background: #50e89a;
+				transform: translateY(-2px);
+				box-shadow: 0 12px 30px rgba(61, 220, 132, 0.3);
+			}
+			.btn-w {
+				background: transparent;
+				color: var(--text);
+				border: 1px solid var(--border2);
+			}
+			.btn-w:hover {
+				background: rgba(61, 220, 132, 0.08);
+				border-color: var(--green);
+				color: var(--green);
+			}
+			.scroll-ind {
+				position: absolute;
+				bottom: 32px;
+				left: 50%;
+				transform: translateX(-50%);
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 8px;
+				animation: fadeUp 0.9s 0.7s forwards;
+				opacity: 0;
+			}
+			.scroll-ind span {
+				font-size: 0.65rem;
+				color: var(--text3);
+				letter-spacing: 2px;
+				text-transform: uppercase;
+			}
+			.scroll-line {
+				width: 1px;
+				height: 48px;
+				background: linear-gradient(
+					to bottom,
+					var(--green),
+					transparent
+				);
+				animation: sl 2s ease-in-out infinite;
+			}
+			@keyframes sl {
+				0%,
+				100% {
+					transform: scaleY(1);
+					opacity: 1;
+				}
+				50% {
+					transform: scaleY(0.5);
+					opacity: 0.5;
+				}
+			}
+			/* STATS */
+			.stats-bar {
+				position: relative;
+				z-index: 2;
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				border-top: 1px solid var(--border);
+				border-bottom: 1px solid var(--border);
+				background: rgba(6, 11, 8, 0.9);
+				margin-bottom: 18px;
+			}
+			.stat-item {
+				padding: 26px 20px;
+				text-align: center;
+				border-right: 1px solid var(--border);
+				transition: background 0.3s;
+			}
+			.stat-item:last-child {
+				border-right: none;
+			}
+			.stat-item:hover {
+				background: rgba(61, 220, 132, 0.04);
+			}
+			.stat-n {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 2.3rem;
+				font-weight: 700;
+				color: var(--green);
+				line-height: 1;
+			}
+			.stat-l {
+				font-size: 0.68rem;
+				color: var(--text3);
+				letter-spacing: 2px;
+				text-transform: uppercase;
+				margin-top: 6px;
+			}
+			/* SECTION */
+			.sec {
+				position: relative;
+				z-index: 2;
+				padding: 96px 48px;
+				max-width: 1400px;
+				margin: 0 auto;
+			}
+			.sec-head {
+				text-align: center;
+				margin-bottom: 72px;
+			}
+			.sec-tag {
+				display: inline-block;
+				font-size: 0.68rem;
+				letter-spacing: 3px;
+				text-transform: uppercase;
+				color: var(--green);
+				margin-bottom: 14px;
+			}
+			.sec-title {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: clamp(2.2rem, 4vw, 3.4rem);
+				font-weight: 700;
+				line-height: 1.15;
+				margin-bottom: 14px;
+			}
+			.sec-sub {
+				color: var(--text2);
+				font-size: 0.93rem;
+				max-width: 480px;
+				margin: 0 auto;
+				line-height: 1.7;
+			}
+			/* SWIPER */
+			.slider-section {
+				position: relative;
+				z-index: 2;
+				padding: 82px 0;
+				background: linear-gradient(
+					180deg,
+					var(--bg) 0%,
+					rgba(9, 18, 9, 0.85) 50%,
+					var(--bg) 100%
+				);
+				overflow: hidden;
+			}
+			.slider-inner {
+				padding: 0 48px;
+				max-width: 1400px;
+				margin: 0 auto;
+			}
+			.swiper {
+				padding: 10px 8px 60px !important;
+			}
+			.swiper-slide {
+				width: 330px !important;
+			}
+			.slide-card {
+				position: relative;
+				min-height: 430px;
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				border-radius: 24px;
+				overflow: hidden;
+				transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+				cursor: none;
+			}
+			.slide-card:hover {
+				border-color: rgba(61, 220, 132, 0.3);
+				transform: translateY(-10px) scale(1.015);
+				box-shadow:
+					0 28px 70px rgba(0, 0, 0, 0.5),
+					0 0 60px rgba(61, 220, 132, 0.12);
+			}
+			.slide-img {
+				position: absolute;
+				inset: 0;
+				background-position: center;
+				background-size: cover;
+				background-repeat: no-repeat;
+				overflow: hidden;
+			}
+			.slide-img::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					linear-gradient(
+						180deg,
+						rgba(3, 8, 5, 0.08) 0%,
+						rgba(3, 8, 5, 0.38) 35%,
+						rgba(3, 8, 5, 0.9) 100%
+					),
+					linear-gradient(
+						135deg,
+						rgba(61, 220, 132, 0.18),
+						transparent 42%
+					);
+			}
+			.slide-emoji {
+				position: relative;
+				z-index: 2;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 58px;
+				height: 58px;
+				border-radius: 16px;
+				background: rgba(6, 11, 8, 0.48);
+				border: 1px solid rgba(255, 255, 255, 0.12);
+				font-size: 1.9rem;
+				filter: drop-shadow(0 0 20px rgba(61, 220, 132, 0.4));
+				animation: pe 3s ease-in-out infinite;
+			}
+			@keyframes pe {
+				0%,
+				100% {
+					transform: scale(1);
+				}
+				50% {
+					transform: scale(1.1);
+				}
+			}
+			.slide-body {
+				position: relative;
+				z-index: 2;
+				min-height: 430px;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end;
+				padding: 22px;
+			}
+			.slide-cat {
+				display: inline-block;
+				background: rgba(6, 11, 8, 0.56);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+				color: #dff8e9;
+				font-size: 0.63rem;
+				padding: 5px 11px;
+				border-radius: 20px;
+				letter-spacing: 1.5px;
+				text-transform: uppercase;
+				margin: 16px 0 10px;
+			}
+			.slide-title {
+				font-family: 'Cormorant Garamond', serif;
+				font-weight: 700;
+				font-size: 1.65rem;
+				margin-bottom: 10px;
+				line-height: 1.05;
+				max-width: 230px;
+			}
+			.slide-desc {
+				color: rgba(238, 245, 240, 0.78);
+				font-size: 0.84rem;
+				line-height: 1.7;
+				max-width: 260px;
+			}
+			.swiper-pagination-bullet {
+				background: var(--green3) !important;
+				opacity: 1 !important;
+			}
+			.swiper-pagination-bullet-active {
+				background: var(--green) !important;
+				width: 22px !important;
+				border-radius: 3px !important;
+			}
+			.swiper-button-next,
+			.swiper-button-prev {
+				width: 40px !important;
+				height: 40px !important;
+				background: var(--glass2) !important;
+				border: 1px solid var(--border2) !important;
+				border-radius: 50% !important;
+				color: var(--green) !important;
+				backdrop-filter: blur(10px);
+			}
+			.swiper-button-next::after,
+			.swiper-button-prev::after {
+				font-size: 0.85rem !important;
+				font-weight: 900 !important;
+			}
+			/* ORGANS */
+			.organ-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+				gap: 24px;
+			}
+			.organ-card {
+				background: var(--glass);
+				backdrop-filter: blur(20px);
+				border: 1px solid var(--border);
+				border-radius: 18px;
+				padding: 30px 24px;
+				transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+				cursor: none;
+				position: relative;
+				overflow: hidden;
+			}
+			.organ-card::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 1px;
+				background: linear-gradient(
+					90deg,
+					transparent,
+					var(--green),
+					transparent
+				);
+				transform: scaleX(0);
+				transition: transform 0.4s;
+			}
+			.organ-card::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(
+					circle at 50% -20%,
+					rgba(61, 220, 132, 0.06),
+					transparent 60%
+				);
+				opacity: 0;
+				transition: opacity 0.4s;
+			}
+			.organ-card:hover {
+				border-color: var(--border2);
+				transform: translateY(-10px);
+				box-shadow: var(--glow);
+			}
+			.organ-card:hover::before {
+				transform: scaleX(1);
+			}
+			.organ-card:hover::after {
+				opacity: 1;
+			}
+			.oc-emoji {
+				font-size: 2.6rem;
+				margin-bottom: 14px;
+				display: block;
+				filter: drop-shadow(0 0 10px rgba(61, 220, 132, 0.3));
+			}
+			.oc-name {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 1.25rem;
+				font-weight: 700;
+				margin-bottom: 6px;
+			}
+			.oc-arrow {
+				color: var(--green);
+				font-size: 0.92rem;
+				font-weight: 600;
+				margin-bottom: 10px;
+			}
+			.oc-badge {
+				display: inline-block;
+				background: rgba(61, 220, 132, 0.08);
+				border: 1px solid var(--border);
+				color: var(--green);
+				font-size: 0.62rem;
+				padding: 4px 12px;
+				border-radius: 20px;
+				letter-spacing: 1.5px;
+				text-transform: uppercase;
+				margin-bottom: 12px;
+			}
+			.oc-desc {
+				color: var(--text2);
+				font-size: 0.8rem;
+				line-height: 1.65;
+			}
+			/* HAIR */
+			.hair-sw {
+				display: flex;
+				gap: 10px;
+				align-items: center;
+				max-width: 540px;
+				margin: 0 auto 24px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+			.sbox {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				background: var(--glass2);
+				border: 1px solid var(--border2);
+				border-radius: 12px;
+				padding: 11px 20px;
+				flex: 1;
+				min-width: 260px;
+				transition: all 0.3s;
+			}
+			.sbox:focus-within {
+				border-color: var(--green);
+				box-shadow: 0 0 20px rgba(61, 220, 132, 0.1);
+			}
+			.sbox input {
+				background: none;
+				border: none;
+				outline: none;
+				color: var(--text);
+				font-family: 'Outfit', sans-serif;
+				font-size: 0.88rem;
+				flex: 1;
+			}
+			.sbox input::placeholder {
+				color: var(--text3);
+			}
+			.si {
+				color: var(--green);
+				font-size: 1rem;
+			}
+			.filters {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				justify-content: center;
+				margin-bottom: 40px;
+			}
+			.chip {
+				padding: 8px 16px;
+				border-radius: 8px;
+				border: 1px solid var(--border);
+				background: var(--glass);
+				color: var(--text2);
+				font-size: 0.72rem;
+				font-weight: 500;
+				cursor: none;
+				transition: all 0.25s;
+				font-family: 'Outfit', sans-serif;
+				letter-spacing: 0.5px;
+				text-transform: uppercase;
+				backdrop-filter: blur(10px);
+				display: flex;
+				align-items: center;
+				gap: 6px;
+			}
+			.chip:hover {
+				border-color: var(--border2);
+				color: var(--green);
+				background: rgba(61, 220, 132, 0.07);
+			}
+			.chip.on {
+				background: rgba(61, 220, 132, 0.12);
+				border-color: var(--green);
+				color: var(--green);
+			}
+			.chip .dot {
+				width: 5px;
+				height: 5px;
+				border-radius: 50%;
+				background: currentColor;
+			}
+			.cbadge {
+				text-align: center;
+				margin-bottom: 28px;
+				font-size: 0.75rem;
+				color: var(--text3);
+				letter-spacing: 1px;
+			}
+			.cbadge span {
+				color: var(--green);
+				font-weight: 700;
+			}
+			.hair-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+				gap: 18px;
+			}
+			/* GLASS CARD */
+			.hcard {
+				background: var(--glass);
+				backdrop-filter: blur(24px) saturate(1.8);
+				-webkit-backdrop-filter: blur(24px) saturate(1.8);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: 20px 18px 18px;
+				cursor: none;
+				transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+				position: relative;
+				overflow: hidden;
+				display: flex;
+				flex-direction: column;
+			}
+			.hcard::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background: linear-gradient(
+					135deg,
+					rgba(61, 220, 132, 0.04) 0%,
+					transparent 60%
+				);
+				opacity: 0;
+				transition: opacity 0.35s;
+			}
+			.hcard::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: -100%;
+				width: 100%;
+				height: 100%;
+				background: linear-gradient(
+					90deg,
+					transparent,
+					rgba(61, 220, 132, 0.04),
+					transparent
+				);
+				transition: left 0.5s ease;
+			}
+			.hcard:hover {
+				border-color: rgba(61, 220, 132, 0.45);
+				transform: translateY(-8px) scale(1.01);
+				box-shadow:
+					0 24px 60px rgba(0, 0, 0, 0.5),
+					0 0 40px rgba(61, 220, 132, 0.1);
+			}
+			.hcard:hover::before {
+				opacity: 1;
+			}
+			.hcard:hover::after {
+				left: 100%;
+			}
+			.hc-top {
+				display: flex;
+				align-items: flex-start;
+				justify-content: space-between;
+				margin-bottom: 11px;
+				position: relative;
+				z-index: 1;
+			}
+			.hc-num {
+				font-size: 0.6rem;
+				color: var(--text3);
+				letter-spacing: 2px;
+			}
+			.hc-icon {
+				font-size: 1.9rem;
+				filter: drop-shadow(0 0 8px rgba(61, 220, 132, 0.2));
+			}
+			.hc-title {
+				font-weight: 700;
+				font-size: 0.87rem;
+				line-height: 1.35;
+				margin-bottom: 7px;
+				color: var(--text);
+				position: relative;
+				z-index: 1;
+			}
+			.hc-short {
+				color: var(--text2);
+				font-size: 0.74rem;
+				line-height: 1.55;
+				flex: 1;
+				position: relative;
+				z-index: 1;
+			}
+			.hc-footer {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-top: 13px;
+				position: relative;
+				z-index: 1;
+			}
+			.hc-tag {
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				background: rgba(61, 220, 132, 0.07);
+				border: 1px solid var(--border);
+				color: var(--green);
+				font-size: 0.6rem;
+				padding: 3px 9px;
+				border-radius: 6px;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+			}
+			.hc-btn {
+				background: none;
+				border: none;
+				color: var(--text3);
+				font-size: 0.7rem;
+				font-family: 'Outfit', sans-serif;
+				cursor: none;
+				padding: 0;
+				transition: all 0.2s;
+				display: flex;
+				align-items: center;
+				gap: 4px;
+			}
+			.hc-btn:hover {
+				color: var(--green);
+			}
+			.no-res {
+				text-align: center;
+				padding: 60px 20px;
+				color: var(--text3);
+				grid-column: 1/-1;
+			}
+			.no-res span {
+				font-size: 3rem;
+				display: block;
+				margin-bottom: 14px;
+			}
+			/* MODAL */
+			.ov {
+				position: fixed;
+				inset: 0;
+				z-index: 500;
+				background: rgba(0, 0, 0, 0.87);
+				backdrop-filter: blur(16px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+				opacity: 0;
+				pointer-events: none;
+				transition: opacity 0.3s;
+			}
+			.ov.on {
+				opacity: 1;
+				pointer-events: all;
+			}
+			.modal {
+				background: linear-gradient(
+					145deg,
+					rgba(14, 27, 17, 0.97) 0%,
+					rgba(9, 18, 12, 0.99) 100%
+				);
+				border: 1px solid rgba(61, 220, 132, 0.22);
+				border-radius: 24px;
+				max-width: 640px;
+				width: 100%;
+				max-height: 88vh;
+				overflow-y: auto;
+				padding: 0;
+				transform: translateY(40px) scale(0.94);
+				transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+				box-shadow:
+					0 50px 120px rgba(0, 0, 0, 0.7),
+					0 0 80px rgba(61, 220, 132, 0.08);
+				position: relative;
+			}
+			.ov.on .modal {
+				transform: translateY(0) scale(1);
+			}
+			.modal::-webkit-scrollbar {
+				width: 3px;
+			}
+			.modal::-webkit-scrollbar-thumb {
+				background: var(--green3);
+				border-radius: 2px;
+			}
+			.mhero {
+				height: 155px;
+				background: linear-gradient(
+					135deg,
+					#0a2210 0%,
+					#143d1e 40%,
+					#0a2210 100%
+				);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				overflow: hidden;
+				border-radius: 24px 24px 0 0;
+			}
+			.mhero::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: radial-gradient(
+					circle at 50% 50%,
+					rgba(61, 220, 132, 0.12),
+					transparent 65%
+				);
+			}
+			.mhero-icon {
+				font-size: 4.8rem;
+				position: relative;
+				z-index: 1;
+				filter: drop-shadow(0 0 30px rgba(61, 220, 132, 0.5));
+			}
+			.mcls {
+				position: absolute;
+				top: 14px;
+				right: 14px;
+				z-index: 10;
+				background: rgba(6, 11, 8, 0.7);
+				border: 1px solid var(--border);
+				color: var(--text2);
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1rem;
+				cursor: none;
+				transition: all 0.2s;
+				backdrop-filter: blur(10px);
+			}
+			.mcls:hover {
+				background: rgba(61, 220, 132, 0.15);
+				color: var(--green);
+				border-color: var(--green);
+			}
+			.mbody {
+				padding: 30px 36px 36px;
+			}
+			.mmeta {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 12px;
+				flex-wrap: wrap;
+			}
+			.mnum {
+				font-size: 0.62rem;
+				color: var(--text3);
+				letter-spacing: 2.5px;
+				text-transform: uppercase;
+			}
+			.mtag {
+				background: rgba(61, 220, 132, 0.1);
+				border: 1px solid var(--border2);
+				color: var(--green);
+				font-size: 0.62rem;
+				padding: 3px 12px;
+				border-radius: 20px;
+				letter-spacing: 1.5px;
+				text-transform: uppercase;
+			}
+			.mtitle {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 1.85rem;
+				font-weight: 700;
+				line-height: 1.15;
+				margin-bottom: 5px;
+			}
+			.mshort {
+				color: var(--green);
+				font-size: 0.84rem;
+				font-weight: 500;
+				margin-bottom: 18px;
+			}
+			.mdiv {
+				height: 1px;
+				background: var(--border);
+				margin: 18px 0;
+			}
+			.mdesc {
+				color: var(--text2);
+				line-height: 1.8;
+				font-size: 0.9rem;
+				margin-bottom: 20px;
+			}
+			.btitle {
+				font-size: 0.67rem;
+				color: var(--text3);
+				letter-spacing: 2.5px;
+				text-transform: uppercase;
+				margin-bottom: 12px;
+				font-weight: 600;
+			}
+			.blist {
+				list-style: none;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+			.blist li {
+				display: flex;
+				align-items: flex-start;
+				gap: 11px;
+				color: var(--text2);
+				font-size: 0.87rem;
+				line-height: 1.5;
+			}
+			.bdot {
+				width: 18px;
+				height: 18px;
+				background: rgba(61, 220, 132, 0.1);
+				border: 1px solid var(--border2);
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+				margin-top: 1px;
+			}
+			.bdot::after {
+				content: '';
+				width: 6px;
+				height: 6px;
+				background: var(--green);
+				border-radius: 50%;
+			}
+			.ptip {
+				margin-top: 22px;
+				background: rgba(61, 220, 132, 0.05);
+				border: 1px solid var(--border);
+				border-left: 3px solid var(--green);
+				padding: 16px 20px;
+				border-radius: 10px;
+			}
+			.ptlbl {
+				font-size: 0.63rem;
+				color: var(--green);
+				letter-spacing: 2.5px;
+				text-transform: uppercase;
+				margin-bottom: 7px;
+				font-weight: 600;
+			}
+			.ptip p {
+				color: var(--text2);
+				font-size: 0.85rem;
+				line-height: 1.7;
+			}
+			.mnav {
+				display: flex;
+				gap: 10px;
+				margin-top: 26px;
+			}
+			.mnbtn {
+				flex: 1;
+				padding: 11px;
+				border-radius: 10px;
+				border: 1px solid var(--border);
+				background: transparent;
+				color: var(--text2);
+				font-size: 0.82rem;
+				cursor: none;
+				transition: all 0.2s;
+				font-family: 'Outfit', sans-serif;
+			}
+			.mnbtn:hover {
+				border-color: var(--green);
+				color: var(--green);
+				background: rgba(61, 220, 132, 0.06);
+			}
+			/* NEWSLETTER */
+			.news {
+				position: relative;
+				z-index: 2;
+				margin: 10px 48px 88px;
+				background: var(--glass2);
+				backdrop-filter: blur(30px);
+				border: 1px solid var(--border2);
+				border-radius: 24px;
+				padding: 65px 48px;
+				text-align: center;
+				overflow: hidden;
+			}
+			.news::before {
+				content: '';
+				position: absolute;
+				top: -50%;
+				left: -50%;
+				width: 200%;
+				height: 200%;
+				background: radial-gradient(
+					circle at 60% 40%,
+					rgba(61, 220, 132, 0.06) 0%,
+					transparent 50%
+				);
+				pointer-events: none;
+			}
+			.news h2 {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 2.3rem;
+				font-weight: 700;
+				margin-bottom: 10px;
+			}
+			.news p {
+				color: var(--text2);
+				margin-bottom: 30px;
+			}
+			.nform {
+				display: flex;
+				gap: 12px;
+				max-width: 420px;
+				margin: 0 auto;
+			}
+			.nform input {
+				flex: 1;
+				background: rgba(6, 11, 8, 0.8);
+				border: 1px solid var(--border2);
+				color: var(--text);
+				padding: 12px 20px;
+				border-radius: 8px;
+				font-family: 'Outfit', sans-serif;
+				font-size: 0.88rem;
+				outline: none;
+			}
+			.nform input:focus {
+				border-color: var(--green);
+			}
+			/* FOOTER */
+			footer {
+				position: relative;
+				z-index: 2;
+				border-top: 1px solid var(--border);
+				padding: 44px 24px;
+				text-align: center;
+				color: var(--text3);
+				font-size: 0.82rem;
+			}
+			.ft-logo {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 1.45rem;
+				color: var(--green);
+				margin-bottom: 16px;
+				display: block;
+			}
+			.ft-links {
+				display: flex;
+				gap: 22px;
+				justify-content: center;
+				margin-bottom: 18px;
+				flex-wrap: wrap;
+			}
+			.ft-links a {
+				color: var(--text3);
+				text-decoration: none;
+				transition: color 0.2s;
+				font-size: 0.8rem;
+			}
+			.ft-links a:hover {
+				color: var(--green);
+			}
+			@keyframes fadeUp {
+				from {
+					opacity: 0;
+					transform: translateY(22px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+				*,
+				*::before,
+				*::after {
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+					transition-duration: 0.01ms !important;
+				}
+			}
+			@media (max-width: 768px) {
+				body {
+					cursor: auto;
+				}
+				#cur,
+				#cur2 {
+					display: none;
+				}
+				nav {
+					padding: 0 20px;
+				}
+				.nav-links {
+					display: none;
+				}
+				#hero {
+					grid-template-columns: 1fr;
+					gap: 26px;
+					padding: 104px 20px 56px;
+				}
+				.hero-copy {
+					max-width: 100%;
+					text-align: center;
+				}
+				.hero p {
+					margin: 0 auto 30px;
+				}
+				.hero-cta,
+				.hero-points {
+					justify-content: center;
+				}
+				.hero-panel-main,
+				.slide-card,
+				.slide-body {
+					min-height: 360px;
+				}
+				.hero-mini-grid {
+					grid-template-columns: 1fr;
+				}
+				.sec {
+					padding: 64px 20px;
+				}
+				.sec-head {
+					margin-bottom: 44px;
+				}
+				.slider-section {
+					padding: 64px 0;
+				}
+				.stats-bar {
+					grid-template-columns: repeat(2, 1fr);
+					margin-bottom: 8px;
+				}
+				.stat-item {
+					padding: 22px 16px;
+				}
+				.hair-sw {
+					margin-bottom: 20px;
+				}
+				.mbody {
+					padding: 22px 20px 26px;
+				}
+				.mtitle {
+					font-size: 1.45rem;
+				}
+				.news {
+					margin: 0 20px 60px;
+					padding: 44px 22px;
+				}
+				.nform {
+					flex-direction: column;
+				}
+				.slider-inner {
+					padding: 0 20px;
+				}
+				.swiper-slide {
+					width: 290px !important;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="cur"></div>
+		<div id="cur2"></div>
+		<div id="particles"></div>
+
+		<nav id="nav">
+			<a href="#hero" class="nav-logo">🌿 Healthy<span>Tips</span></a>
+			<ul class="nav-links">
+				<li><a href="#hero" data-s="hero">Home</a></li>
+				<li><a href="#featured" data-s="featured">Featured</a></li>
+				<li><a href="#organs" data-s="organs">Organs</a></li>
+				<li><a href="#hair" data-s="hair">Hair Tips</a></li>
+				<li>
+					<a href="#newsletter" data-s="newsletter">Newsletter</a>
+				</li>
+			</ul>
+		</nav>
+
+		<section id="hero" class="hero">
+			<div class="hero-glow"></div>
+			<div class="hero-copy">
+				<div class="hero-badge">🌿 Science-Backed Wellness</div>
+				<h1>
+					Your Body Deserves<span class="l2">Better Nutrition</span>
+				</h1>
+				<p>
+					Discover how the right foods heal your organs, transform
+					your hair, and give you glowing skin — all scientifically
+					confirmed.
+				</p>
+				<div class="hero-cta">
+					<a href="#hair" class="btn btn-g">Explore 50 Hair Tips</a>
+					<a href="#featured" class="btn btn-w">Featured Guides</a>
+				</div>
+				<div class="hero-points">
+					<span>Quick daily routines</span>
+					<span>Better spacing and flow</span>
+					<span>Natural wellness focus</span>
+				</div>
+			</div>
+			<div class="hero-visual">
+				<div class="hero-panel hero-panel-main">
+					<div class="hero-spot">
+						<div class="hero-spot-tag">Featured Reset</div>
+						<div class="hero-spot-title">
+							Glow from the inside out
+						</div>
+						<p>
+							Small nutrition upgrades can support better skin,
+							calmer scalp, and more stable everyday energy.
+						</p>
+					</div>
+				</div>
+				<div class="hero-mini-grid">
+					<div class="hero-panel hero-mini">
+						<div class="hero-mini-label">Daily Focus</div>
+						<strong>Hair and Skin</strong>
+						<p>
+							Simple food swaps and routines designed to feel
+							practical.
+						</p>
+					</div>
+					<div class="hero-panel hero-mini">
+						<div class="hero-mini-label">Wellness Flow</div>
+						<strong>Organ Support</strong>
+						<p>
+							Featured guides, cards, and spacing tuned for a
+							smoother read.
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="scroll-ind">
+				<span>Scroll</span>
+				<div class="scroll-line"></div>
+			</div>
+		</section>
+
+		<div class="stats-bar">
+			<div class="stat-item" data-aos="fade-up">
+				<div class="stat-n" id="cnt">0</div>
+				<div class="stat-l">Hair Tips</div>
+			</div>
+			<div class="stat-item" data-aos="fade-up" data-aos-delay="80">
+				<div class="stat-n">5</div>
+				<div class="stat-l">Organ Foods</div>
+			</div>
+			<div class="stat-item" data-aos="fade-up" data-aos-delay="160">
+				<div class="stat-n">100%</div>
+				<div class="stat-l">Natural</div>
+			</div>
+			<div class="stat-item" data-aos="fade-up" data-aos-delay="240">
+				<div class="stat-n">Daily</div>
+				<div class="stat-l">New Content</div>
+			</div>
+		</div>
+
+		<div class="slider-section" id="featured">
+			<div class="slider-inner">
+				<div class="sec-head" data-aos="fade-up">
+					<div class="sec-tag">✦ Featured Topics</div>
+					<h2 class="sec-title">Explore Health Categories</h2>
+					<p class="sec-sub">
+						Swipe through our curated wellness topics
+					</p>
+				</div>
+				<div class="swiper mySw">
+					<div class="swiper-wrapper" id="sw"></div>
+					<div class="swiper-pagination"></div>
+					<div class="swiper-button-next"></div>
+					<div class="swiper-button-prev"></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="sec" id="organs">
+			<div class="sec-head" data-aos="fade-up">
+				<div class="sec-tag">🫀 Scientifically Confirmed</div>
+				<h2 class="sec-title">Foods That Heal Your Organs</h2>
+				<p class="sec-sub">
+					Each major organ has a superfood that directly supports its
+					function
+				</p>
+			</div>
+			<div class="organ-grid" id="og"></div>
+		</div>
+
+		<div class="sec" id="hair">
+			<div class="sec-head" data-aos="fade-up">
+				<div class="sec-tag">💇 Complete Guide</div>
+				<h2 class="sec-title">50 Science-Backed Hair Tips</h2>
+				<p class="sec-sub">
+					Click any card to unlock full details with benefits and
+					expert advice
+				</p>
+			</div>
+			<div class="hair-sw" data-aos="fade-up" data-aos-delay="100">
+				<div class="sbox">
+					<span class="si">🔍</span
+					><input
+						type="text"
+						id="srch"
+						placeholder="Search hair tips..."
+					/>
+				</div>
+			</div>
+			<div
+				class="filters"
+				id="filters"
+				data-aos="fade-up"
+				data-aos-delay="150"
+			></div>
+			<div class="cbadge" id="cb"><span>50</span> tips shown</div>
+			<div class="hair-grid" id="hg"></div>
+		</div>
+
+		<div class="news" id="newsletter" data-aos="fade-up">
+			<div style="font-size: 2.6rem; margin-bottom: 14px">📬</div>
+			<h2>Get Daily Health Tips</h2>
+			<p>Science-backed wellness delivered to your inbox every morning</p>
+			<div class="nform">
+				<input type="email" placeholder="your@email.com" />
+				<button class="btn btn-g">Subscribe</button>
+			</div>
+		</div>
+
+		<footer>
+			<span class="ft-logo">🌿 HealthyTips</span>
+			<div class="ft-links">
+				<a href="#">About</a><a href="#">Facebook Page</a
+				><a href="#">Privacy</a><a href="#">Contact</a>
+			</div>
+			<p>
+				© 2025 Healthy Tips. For educational purposes only. Consult a
+				doctor for medical advice.
+			</p>
+		</footer>
+
+		<div class="ov" id="ov">
+			<div class="modal" id="modal">
+				<div class="mhero">
+					<span class="mhero-icon" id="mi"></span
+					><button class="mcls" id="mc">✕</button>
+				</div>
+				<div class="mbody">
+					<div class="mmeta">
+						<span class="mnum" id="mn"></span
+						><span class="mtag" id="mt"></span>
+					</div>
+					<h2 class="mtitle" id="mti"></h2>
+					<div class="mshort" id="ms"></div>
+					<div class="mdiv"></div>
+					<p class="mdesc" id="md"></p>
+					<div class="btitle">KEY BENEFITS</div>
+					<ul class="blist" id="mb"></ul>
+					<div class="ptip">
+						<div class="ptlbl">💡 Pro Tip</div>
+						<p id="mtp"></p>
+					</div>
+					<div class="mnav">
+						<button class="mnbtn" id="mp">← Previous</button
+						><button class="mnbtn" id="mne">Next →</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+		<script>
+			/* CURSOR */
+			const c1 = document.getElementById('cur'),
+				c2 = document.getElementById('cur2');
+			let mx = 0,
+				my = 0,
+				tx = 0,
+				ty = 0;
+			document.addEventListener('mousemove', e => {
+				mx = e.clientX;
+				my = e.clientY;
+				c1.style.left = mx + 'px';
+				c1.style.top = my + 'px';
+			});
+			setInterval(() => {
+				tx += (mx - tx) * 0.13;
+				ty += (my - ty) * 0.13;
+				c2.style.left = tx + 'px';
+				c2.style.top = ty + 'px';
+			}, 16);
+
+			/* PARTICLES */
+			const pc = document.getElementById('particles');
+			for (let i = 0; i < 45; i++) {
+				const p = document.createElement('div');
+				p.className = 'pt';
+				const s = Math.random() * 3 + 1;
+				p.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;background:rgba(61,220,132,${Math.random() * 0.35 + 0.08});animation-duration:${Math.random() * 16 + 10}s;animation-delay:${Math.random() * 14}s;`;
+				pc.appendChild(p);
+			}
+
+			/* AOS */
+			AOS.init({
+				duration: 700,
+				easing: 'ease-out-quart',
+				once: true,
+				offset: 55,
+			});
+
+			/* SCROLLSPY + NAV */
+			const navbar = document.getElementById('nav');
+			const secs = ['hero', 'featured', 'organs', 'hair', 'newsletter'];
+			const nls = document.querySelectorAll('.nav-links a[data-s]');
+			window.addEventListener('scroll', () => {
+				navbar.classList.toggle('scrolled', scrollY > 50);
+				let cur = '';
+				secs.forEach(id => {
+					const el = document.getElementById(id);
+					if (el && scrollY >= el.offsetTop - 130) cur = id;
+				});
+				nls.forEach(a =>
+					a.classList.toggle('active', a.dataset.s === cur)
+				);
+			});
+
+			/* COUNT ANIM */
+			function ac(el, target, dur = 1800) {
+				let s = null;
+				function step(ts) {
+					if (!s) s = ts;
+					const p = Math.min((ts - s) / dur, 1);
+					el.textContent =
+						Math.floor(p * target) + (p === 1 ? '+' : '');
+					if (p < 1) requestAnimationFrame(step);
+				}
+				requestAnimationFrame(step);
+			}
+			const io = new IntersectionObserver(
+				e => {
+					e.forEach(x => {
+						if (x.isIntersecting) {
+							ac(document.getElementById('cnt'), 50);
+							io.disconnect();
+						}
+					});
+				},
+				{ threshold: 0.3 }
+			);
+			io.observe(document.getElementById('cnt'));
+
+			/* SLIDER */
+			const slides = [
+				{
+					icon: '🧠',
+					cat: 'Brain Health',
+					title: 'Foods That Boost Brain Power',
+					desc: 'Omega-3 rich foods like fatty fish improve memory, focus, and cognitive function.',
+				},
+				{
+					icon: '💇',
+					cat: 'Hair Growth',
+					title: 'Top Nutrients for Thicker Hair',
+					desc: 'Biotin, protein, and iron are the trinity your hair follicles need most.',
+				},
+				{
+					icon: '✨',
+					cat: 'Skin Glow',
+					title: 'Eat Your Way to Glowing Skin',
+					desc: 'Lycopene from tomatoes and Vitamin C literally regenerate your skin cells.',
+				},
+				{
+					icon: '❤️',
+					cat: 'Heart Health',
+					title: 'Heart-Healthy Superfoods',
+					desc: 'Olive oil, walnuts, and berries keep your arteries flexible and clean.',
+				},
+				{
+					icon: '🫁',
+					cat: 'Lung Care',
+					title: 'Breathe Better with These Foods',
+					desc: 'Apples, turmeric, and leafy greens reduce lung inflammation naturally.',
+				},
+				{
+					icon: '🫘',
+					cat: 'Kidney Care',
+					title: 'Kidney-Friendly Diet Essentials',
+					desc: 'Cabbage, cauliflower, and garlic support healthy kidney function naturally.',
+				},
+				{
+					icon: '🫀',
+					cat: 'Liver Detox',
+					title: 'Natural Liver Cleanse Foods',
+					desc: 'Broccoli, beets, and green tea actively detoxify your liver every day.',
+				},
+				{
+					icon: '💪',
+					cat: 'Immunity',
+					title: 'Build an Iron-Strong Immune System',
+					desc: 'Ginger, turmeric, garlic, and citrus form the ultimate natural immunity shield.',
+				},
+				{
+					icon: '😴',
+					cat: 'Sleep & Stress',
+					title: 'Foods That Calm & Help You Sleep',
+					desc: 'Magnesium-rich almonds and spinach regulate your sleep hormones naturally.',
+				},
+				{
+					icon: '🏃',
+					cat: 'Energy Boost',
+					title: 'All-Day Natural Energy Foods',
+					desc: 'Complex carbs, iron, and B-vitamins give you sustained energy without crash.',
+				},
+			];
+			slides.splice(
+				0,
+				slides.length,
+				{
+					icon: 'B',
+					img: 'https://picsum.photos/id/1040/900/1200',
+					cat: 'Brain Health',
+					title: 'Foods That Boost Brain Power',
+					desc: 'Omega-3 rich foods like fatty fish improve memory, focus, and cognitive function.',
+				},
+				{
+					icon: 'H',
+					img: 'https://picsum.photos/id/1062/900/1200',
+					cat: 'Hair Growth',
+					title: 'Top Nutrients for Thicker Hair',
+					desc: 'Biotin, protein, and iron are the trinity your hair follicles need most.',
+				},
+				{
+					icon: 'S',
+					img: 'https://picsum.photos/id/1025/900/1200',
+					cat: 'Skin Glow',
+					title: 'Eat Your Way to Glowing Skin',
+					desc: 'Tomatoes, citrus, and hydration-friendly foods support clearer and brighter skin.',
+				},
+				{
+					icon: 'C',
+					img: 'https://picsum.photos/id/1015/900/1200',
+					cat: 'Heart Health',
+					title: 'Heart-Healthy Superfoods',
+					desc: 'Olive oil, walnuts, and berries help support better circulation and heart resilience.',
+				},
+				{
+					icon: 'L',
+					img: 'https://picsum.photos/id/1005/900/1200',
+					cat: 'Lung Care',
+					title: 'Breathe Better with These Foods',
+					desc: 'Apples, turmeric, and leafy greens reduce inflammation and support easier breathing.',
+				},
+				{
+					icon: 'K',
+					img: 'https://picsum.photos/id/1020/900/1200',
+					cat: 'Kidney Care',
+					title: 'Kidney-Friendly Diet Essentials',
+					desc: 'Cabbage, cauliflower, and garlic support kidney-friendly everyday meal planning.',
+				},
+				{
+					icon: 'D',
+					img: 'https://picsum.photos/id/1039/900/1200',
+					cat: 'Liver Detox',
+					title: 'Natural Liver Cleanse Foods',
+					desc: 'Broccoli, beets, and green tea help your body handle detox support more naturally.',
+				},
+				{
+					icon: 'I',
+					img: 'https://picsum.photos/id/1074/900/1200',
+					cat: 'Immunity',
+					title: 'Build an Iron-Strong Immune System',
+					desc: 'Ginger, turmeric, garlic, and citrus create a stronger daily immunity routine.',
+				},
+				{
+					icon: 'Z',
+					img: 'https://picsum.photos/id/1067/900/1200',
+					cat: 'Sleep and Stress',
+					title: 'Foods That Calm and Help You Sleep',
+					desc: 'Magnesium-rich almonds and spinach can support calmer nights and steadier rest.',
+				},
+				{
+					icon: 'E',
+					img: 'https://picsum.photos/id/1059/900/1200',
+					cat: 'Energy Boost',
+					title: 'All-Day Natural Energy Foods',
+					desc: 'Complex carbs, iron, and B-vitamins help deliver steady energy without the crash.',
+				}
+			);
+			const sw = document.getElementById('sw');
+			slides.forEach((s, i) => {
+				sw.innerHTML += `<div class="swiper-slide"><div class="slide-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 80}"><div class="slide-img" style="background-image:url('${s.img}')"></div><div class="slide-body"><span class="slide-emoji">${s.icon}</span><span class="slide-cat">${s.cat}</span><div class="slide-title">${s.title}</div><div class="slide-desc">${s.desc}</div></div></div></div>`;
+			});
+			new Swiper('.mySw', {
+				slidesPerView: 1.15,
+				spaceBetween: 22,
+				loop: true,
+				speed: 900,
+				autoplay: {
+					delay: 2800,
+					disableOnInteraction: false,
+					pauseOnMouseEnter: true,
+				},
+				pagination: { el: '.swiper-pagination', clickable: true },
+				navigation: {
+					nextEl: '.swiper-button-next',
+					prevEl: '.swiper-button-prev',
+				},
+				breakpoints: {
+					0: { slidesPerView: 1.08, spaceBetween: 16 },
+					640: { slidesPerView: 1.7, spaceBetween: 18 },
+					900: { slidesPerView: 2.4, spaceBetween: 20 },
+					1200: { slidesPerView: 3.15, spaceBetween: 22 },
+				},
+				grabCursor: true,
+			});
+
+			/* ORGANS */
+			const organs = [
+				{
+					e: '🧠',
+					n: 'Brain',
+					f: 'Fatty Fish',
+					b: 'Omega-3',
+					d: 'DHA in fatty fish builds brain cell membranes, improving memory, focus, and protecting against cognitive decline.',
+				},
+				{
+					e: '🫁',
+					n: 'Lungs',
+					f: 'Apples',
+					b: 'Flavonoids',
+					d: 'Quercetin in apples reduces lung inflammation and improves breathing capacity over time.',
+				},
+				{
+					e: '🫘',
+					n: 'Kidneys',
+					f: 'Cabbage',
+					b: 'Low Potassium',
+					d: 'Cabbage is kidney-friendly with low potassium — it reduces kidney load and aids detoxification.',
+				},
+				{
+					e: '🟤',
+					n: 'Liver',
+					f: 'Broccoli',
+					b: 'Sulforaphane',
+					d: 'Sulforaphane activates liver detox enzymes that neutralize harmful toxins from your bloodstream.',
+				},
+				{
+					e: '❤️',
+					n: 'Heart',
+					f: 'Olive Oil',
+					b: 'Polyphenols',
+					d: 'Polyphenols lower bad cholesterol and keep arteries flexible, significantly reducing heart disease risk.',
+				},
+			];
+			const og = document.getElementById('og');
+			organs.forEach((o, i) => {
+				og.innerHTML += `<div class="organ-card" data-aos="fade-up" data-aos-delay="${i * 90}"><span class="oc-emoji">${o.e}</span><div class="oc-name">${o.n}</div><div class="oc-arrow">→ ${o.f}</div><span class="oc-badge">${o.b}</span><p class="oc-desc">${o.d}</p></div>`;
+			});
+
+			/* HAIR DATA */
+			const hair = [
+				{
+					i: '🫒',
+					t: 'Warm Oil Scalp Massage',
+					k: 'scalp',
+					s: 'Boosts blood flow to follicles by 30%',
+					d: 'Warm oil massage using coconut, almond, or olive oil stimulates blood flow to hair follicles, delivering essential nutrients directly to the roots. This ancient Ayurvedic practice is scientifically proven to increase hair thickness.',
+					b: [
+						'Increases scalp circulation by up to 30%',
+						'Strengthens hair roots reducing hair fall',
+						'Deeply conditions dry scalp and eliminates dandruff',
+						'Promotes faster hair growth with regular use',
+						'Reduces stress hormones that accelerate hair loss',
+					],
+					p: 'Heat oil to lukewarm, part hair in sections, massage in circular motions for 10 min. Leave for 1 hour or overnight.',
+				},
+				{
+					i: '🥚',
+					t: 'Egg Protein Mask',
+					k: 'damage',
+					s: 'Rebuilds keratin structure of damaged hair',
+					d: "Eggs are nature's perfect hair protein treatment. Rich in biotin, protein, and vitamins, they rebuild the keratin structure of damaged hair, reducing breakage and adding incredible shine.",
+					b: [
+						'Rebuilds damaged keratin protein structure',
+						'High biotin content promotes new hair growth',
+						'Strengthens each hair strand root to tip',
+						'Adds natural shine and reduces frizz',
+						'Egg whites control excess scalp oil',
+					],
+					p: 'Mix 2 eggs with 2 tbsp olive oil, apply for 30 min, wash with cool water — never hot (it cooks the egg!).',
+				},
+				{
+					i: '🌿',
+					t: 'Amla for Hair Darkening',
+					k: 'natural',
+					s: 'Highest Vitamin C source — prevents greying',
+					d: 'Indian Gooseberry (Amla) is one of the most powerful herbs for hair health. Its exceptionally high Vitamin C content prevents premature greying and deeply nourishes each hair strand from within.',
+					b: [
+						'Prevents premature greying naturally',
+						'Provides antioxidant protection to follicles',
+						'Strengthens hair shaft and reduces breakage',
+						'Deeply conditions scalp and fights dandruff',
+						'Promotes faster, thicker hair growth',
+					],
+					p: 'Use Kapiva Amla Juice daily or apply Amla powder paste mixed with coconut oil overnight for best results.',
+				},
+				{
+					i: '💧',
+					t: 'Drink 3 Litres Water Daily',
+					k: 'nutrition',
+					s: 'Hair is 25% water — hydration is the foundation',
+					d: 'Hair is 25% water. Dehydration directly causes dry, brittle hair and slow growth. Proper hydration ensures nutrients reach your follicles efficiently and keeps the hair cuticle smooth and reflective.',
+					b: [
+						'Keeps hair hydrated from inside out',
+						'Prevents dry, brittle, breaking hair',
+						'Speeds up hair growth rate significantly',
+						'Flushes toxins that damage follicles',
+						'Maintains optimal scalp moisture balance',
+					],
+					p: 'Set phone reminders every 2 hours. Add lemon or cucumber to water for extra hair-health benefits.',
+				},
+				{
+					i: '🐟',
+					t: 'Eat Fatty Fish Twice Weekly',
+					k: 'nutrition',
+					s: 'Omega-3 prevents hair loss at follicle level',
+					d: 'Salmon, mackerel, and sardines are loaded with Omega-3 fatty acids that nourish hair follicles, reduce scalp inflammation, and have been clinically shown to reduce hair loss significantly.',
+					b: [
+						'Reduces inflammatory hair loss dramatically',
+						'Nourishes and strengthens each follicle',
+						'Adds natural shine and reduces dryness',
+						'Increases hair density over time',
+						'Provides protein for new hair cell creation',
+					],
+					p: 'Not a fish eater? Take Omega-3 supplements (1000mg daily). Flaxseeds are a great plant-based alternative.',
+				},
+				{
+					i: '🧄',
+					t: 'Garlic Juice on Scalp',
+					k: 'natural',
+					s: 'Allicin kills dandruff-causing fungi naturally',
+					d: "Garlic's powerful allicin compound has proven antimicrobial and antifungal properties that eliminate dandruff-causing fungi and bacteria, while also promoting circulation to the scalp for better growth.",
+					b: [
+						'Kills dandruff-causing fungi effectively',
+						'Boosts scalp circulation and nutrient delivery',
+						'Strengthens hair follicles from the root',
+						'Reduces scalp infections naturally',
+						'Adds remarkable shine to hair strands',
+					],
+					p: 'Crush 4-5 garlic cloves, mix with coconut oil, apply to scalp for 30 min, rinse well. Use once weekly.',
+				},
+				{
+					i: '🧅',
+					t: 'Onion Juice Treatment',
+					k: 'growth',
+					s: 'Sulfur content clinically proven for regrowth',
+					d: 'Clinical studies show onion juice significantly increases hair growth. High sulfur content boosts collagen production essential for hair growth, while antibacterial properties keep scalp environment healthy.',
+					b: [
+						'Clinically proven to stimulate hair regrowth',
+						'Sulfur boosts collagen production for growth',
+						'Kills scalp bacteria causing hair loss',
+						'Improves blood circulation dramatically',
+						'Adds volume to thin, limp hair',
+					],
+					p: 'Blend 1 onion, strain juice, apply to scalp with cotton ball for 30 min before washing. Results in 4-6 weeks.',
+				},
+				{
+					i: '🥑',
+					t: 'Avocado Deep Moisture Mask',
+					k: 'damage',
+					s: 'Vitamins B & E repair heat damage',
+					d: 'Avocados are packed with vitamins B, E, and healthy fats that deeply penetrate the hair shaft, repairing damage from heat styling, chemical treatments, and environmental exposure.',
+					b: [
+						'Deeply penetrates and moisturizes hair shaft',
+						'Repairs heat and chemical damage effectively',
+						'Softens and detangles even severely knotted hair',
+						'Reduces split ends with consistent use',
+						'Provides vitamins B and E for follicle health',
+					],
+					p: 'Mash 1 ripe avocado with 2 tbsp honey and 1 tbsp olive oil. Apply to hair for 45 minutes before washing.',
+				},
+				{
+					i: '🍯',
+					t: 'Raw Honey Hair Rinse',
+					k: 'scalp',
+					s: 'Natural humectant locks moisture in cuticle',
+					d: 'Raw honey is a natural humectant that attracts and locks moisture into hair while its antibacterial properties treat scalp conditions. It contains antioxidants that protect hair from oxidative damage.',
+					b: [
+						'Acts as a powerful natural moisturizer',
+						'Treats scalp conditions and dandruff',
+						'Adds brilliant shine to dull hair',
+						'Contains antioxidants protecting from damage',
+						'Smooths hair cuticle for reduced frizz',
+					],
+					p: 'Mix 2 tbsp raw honey with 1 cup warm water. After shampooing, pour through hair, wait 20 min, rinse.',
+				},
+				{
+					i: '🌱',
+					t: 'Fenugreek Seed Paste',
+					k: 'growth',
+					s: 'Lecithin + nicotinic acid = proven growth remedy',
+					d: 'Fenugreek seeds contain lecithin which intensely moisturizes hair and nicotinic acid that stimulates hair growth. Used in Ayurveda for centuries specifically for hair loss and thinning treatment.',
+					b: [
+						'Lecithin provides intense moisturization',
+						'Nicotinic acid directly stimulates follicles',
+						'Reduces hair fall noticeably within weeks',
+						'Adds impressive thickness to thin hair',
+						'Conditions scalp and prevents dryness',
+					],
+					p: 'Soak fenugreek seeds overnight, blend into paste, apply to scalp for 30 min weekly. Results in 8 consistent weeks.',
+				},
+				{
+					i: '🍋',
+					t: 'Lemon Juice Scalp Treatment',
+					k: 'scalp',
+					s: 'Balances pH and eliminates dandruff fungi',
+					d: "Lemon juice's natural acidity balances the scalp's pH, controls oil production, and its antifungal properties effectively combat dandruff and scalp flakiness for a healthier hair growth environment.",
+					b: [
+						'Balances scalp pH for optimal hair health',
+						'Controls excess oil without stripping',
+						'Natural antifungal fights dandruff causes',
+						'Adds brightness and shine to hair',
+						'Closes hair cuticle for smoother strands',
+					],
+					p: 'Mix equal parts lemon juice and water, apply to scalp for 10 min before washing. Never use undiluted.',
+				},
+				{
+					i: '🥦',
+					t: 'Eat Broccoli for Hair Shine',
+					k: 'nutrition',
+					s: 'Vitamin C boosts collagen — foundation of strong hair',
+					d: 'Broccoli provides vitamins C, A, and B complex that hair follicles need to produce strong, healthy hair. Vitamin C also helps absorb iron — a critical nutrient for preventing hair loss.',
+					b: [
+						'Vitamin C boosts collagen production for hair',
+						'Helps body absorb iron preventing hair loss',
+						'B vitamins maintain healthy follicle cells',
+						'Antioxidants protect scalp from damage',
+						'Provides folate essential for new hair growth',
+					],
+					p: 'Eat steamed broccoli 3 times weekly. Lightly steamed absorbs better than raw for hair nutrients.',
+				},
+				{
+					i: '🧴',
+					t: 'Switch to Sulfate-Free Shampoo',
+					k: 'damage',
+					s: 'Protects natural oils and hair proteins',
+					d: 'Sulfates strip your hair of natural oils and proteins that keep it healthy and strong. Switching to sulfate-free shampoo is one of the most impactful single changes for damaged, dry, or color-treated hair.',
+					b: [
+						'Preserves natural scalp oils essential for hair',
+						'Maintains hair protein structure and strength',
+						'Reduces scalp irritation and itching',
+						'Extends color-treated hair vibrancy much longer',
+						'Leaves hair softer and far more manageable',
+					],
+					p: 'Look for "SLS-free" or "Sulfate-free" labels. WOW, Mamaearth, and Biotique are excellent affordable options.',
+				},
+				{
+					i: '🌡️',
+					t: 'Lower Your Heat Styling Temp',
+					k: 'damage',
+					s: 'Heat above 180°C permanently destroys hair protein',
+					d: 'Heat above 180°C permanently destroys the protein bonds in hair. This damage is completely irreversible and leads to breakage, split ends, and hair that can no longer hold moisture effectively.',
+					b: [
+						'Prevents irreversible protein bond destruction',
+						'Reduces split ends and breakage significantly',
+						'Hair retains moisture and shine much better',
+						'Color-treated hair lasts dramatically longer',
+						'Natural texture and wave pattern is preserved',
+					],
+					p: 'Keep tools below 175°C. Always apply heat protectant spray before any heat styling. Air dry when possible.',
+				},
+				{
+					i: '🎀',
+					t: 'Sleep on Silk Pillowcase',
+					k: 'damage',
+					s: 'Zero friction = zero breakage while sleeping',
+					d: 'Cotton pillowcases create friction that tangles, breaks, and damages hair while you sleep. Silk pillowcases are smooth — hair glides across them without friction, preserving moisture and preventing breakage.',
+					b: [
+						'Zero friction means zero breakage overnight',
+						'Preserves hair moisture throughout the night',
+						'Prevents morning tangles and severe knotting',
+						'Maintains hairstyles and blowouts much longer',
+						'Reduces split ends from nightly mechanical damage',
+					],
+					p: 'A silk pillowcase or satin bonnet both work equally well. Alternatively, loosely braid hair before bed.',
+				},
+				{
+					i: '💊',
+					t: 'Take Biotin Supplements',
+					k: 'growth',
+					s: 'Vitamin B7 directly stimulates keratin production',
+					d: 'Biotin (Vitamin B7) is essential for keratin production — the protein hair is made of. Deficiency directly causes hair loss. Supplementation has shown consistent results in promoting hair growth.',
+					b: [
+						'Directly stimulates keratin protein production',
+						'Clinically shown to increase hair growth rate',
+						'Strengthens brittle nails as a bonus',
+						'Supports healthy skin cell production',
+						'Safe with virtually no side effects',
+					],
+					p: 'Take 2500-5000mcg daily. Results appear in 3-6 months. Himalaya and Now Biotin are good affordable options.',
+				},
+				{
+					i: '🌞',
+					t: 'Get Morning Sunlight — Vitamin D',
+					k: 'growth',
+					s: 'Vitamin D deficiency = leading cause of hair loss',
+					d: 'Vitamin D receptors in hair follicles are essential for creating new hair. Deficiency is directly linked to alopecia and general hair loss. Just 20 minutes of morning sun can make a significant difference.',
+					b: [
+						'Activates vitamin D receptors in follicles',
+						'Stimulates new hair follicle creation',
+						'Deficiency treatment can reverse hair loss',
+						'Regulates hair growth cycle properly',
+						'Improves overall scalp health and function',
+					],
+					p: '15-20 minutes of morning sunlight before 9am daily. Alternatively, Vitamin D3 supplements (1000-2000 IU daily).',
+				},
+				{
+					i: '🧘',
+					t: 'Manage Stress with Meditation',
+					k: 'growth',
+					s: 'Cortisol directly pushes follicles into resting phase',
+					d: 'Chronic stress raises cortisol levels which push hair follicles into the telogen (resting) phase, causing telogen effluvium — excessive hair shedding. Stress management is often the most overlooked treatment.',
+					b: [
+						'Lowers cortisol that triggers excessive shedding',
+						'Allows follicles to return to active growth phase',
+						'Improves sleep which regenerates follicle cells',
+						'Reduces scalp tension that restricts blood flow',
+						'Holistic improvement in overall hair health',
+					],
+					p: '10 minutes of daily meditation using Calm or Headspace. Regular exercise also dramatically reduces stress hormones.',
+				},
+				{
+					i: '🥩',
+					t: 'Increase Daily Protein Intake',
+					k: 'nutrition',
+					s: 'Hair is 95% keratin protein — feed it',
+					d: 'Hair is made almost entirely of keratin protein. Insufficient protein directly causes hair loss and slow growth. Each hair strand requires adequate dietary protein to grow and maintain its structure.',
+					b: [
+						'Provides building blocks for new hair creation',
+						'Prevents protein-deficiency related hair loss',
+						'Increases hair growth rate with adequate intake',
+						'Strengthens existing hair strands significantly',
+						'Supports healthy scalp tissue maintenance',
+					],
+					p: 'Eat 0.8g protein per kg body weight daily. Include eggs, dal, chicken, paneer, or Greek yogurt in every meal.',
+				},
+				{
+					i: '🫐',
+					t: 'Eat Blueberries Regularly',
+					k: 'nutrition',
+					s: 'Proanthocyanidins stimulate follicle activity',
+					d: 'Blueberries contain proanthocyanidins shown in studies to stimulate hair growth. Their powerful antioxidants protect hair follicles from free radical damage that causes premature aging and loss.',
+					b: [
+						'Proanthocyanidins directly stimulate follicle activity',
+						'Antioxidants prevent follicle oxidative damage',
+						'Vitamin C boosts collagen for hair structure',
+						'Improves scalp micro-circulation',
+						'Prevents premature hair loss from aging',
+					],
+					p: 'Eat a handful of blueberries daily or add to smoothies. Frozen blueberries are equally effective and more affordable.',
+				},
+				{
+					i: '🚿',
+					t: 'Cold Water Final Rinse',
+					k: 'scalp',
+					s: 'Closes cuticle — seals in moisture for shine',
+					d: 'Hot water opens the hair cuticle, making hair porous and vulnerable. A cold water final rinse closes the cuticle, sealing in moisture and nutrients, resulting in smoother, shinier, less frizzy hair instantly.',
+					b: [
+						'Closes hair cuticle to lock in all moisture',
+						'Reflects light for an instant visible shine boost',
+						'Reduces frizz by keeping cuticle flat',
+						'Prevents moisture loss throughout the day',
+						'Stimulates scalp circulation as a healthy bonus',
+					],
+					p: 'End every shower with a 30-second cold rinse on your hair. Just cooler than your shower temperature works perfectly.',
+				},
+				{
+					i: '✂️',
+					t: 'Trim Hair Every 8-10 Weeks',
+					k: 'damage',
+					s: 'Removes split ends before they travel upward',
+					d: 'Split ends travel up the hair shaft causing more extensive damage. Regular trims prevent split ends from splitting further up, maintaining length and allowing hair to appear thicker and healthier.',
+					b: [
+						'Prevents split end damage from traveling upward',
+						'Hair actually grows longer faster with regular trims',
+						'Eliminates breakage from severely damaged ends',
+						'Adds visible volume and impressive thickness',
+						'Makes styling significantly easier and faster',
+					],
+					p: 'You only need to trim 0.5-1 cm. Ask your stylist for a "dusting" to preserve length while removing damage.',
+				},
+				{
+					i: '🌾',
+					t: 'Rice Water Rinse Treatment',
+					k: 'growth',
+					s: 'Inositol uniquely repairs hair from inside',
+					d: 'Rice water has been used by Yao women in China for centuries, maintaining hair over 6 feet long. It contains inositol — a carbohydrate that uniquely penetrates damaged hair and repairs it from the inside out.',
+					b: [
+						'Inositol uniquely repairs hair from inside',
+						'Fermented rice water is even more potent',
+						'Dramatically reduces surface friction',
+						'Increases hair elasticity preventing breakage',
+						'Enhances shine and smoothness significantly',
+					],
+					p: 'Soak rice in water for 24 hours (fermented is more effective), strain, apply after shampooing for 15 min, rinse.',
+				},
+				{
+					i: '🥬',
+					t: 'Eat Spinach for Iron',
+					k: 'nutrition',
+					s: 'Iron deficiency = #1 cause of hair loss in women',
+					d: 'Iron deficiency is the most common nutritional cause of hair loss, especially in women. Iron carries oxygen to hair follicles — without adequate iron, follicles starve and enter a resting phase causing shedding.',
+					b: [
+						'Iron delivers essential oxygen to follicles',
+						'Deficiency correction can reverse hair loss',
+						'Also provides folate essential for growth',
+						'Vitamin A in spinach produces scalp sebum',
+						'Plant-based iron pairs perfectly with Vitamin C',
+					],
+					p: 'Eat spinach with lemon juice or tomatoes — Vitamin C dramatically increases iron absorption from plant sources.',
+				},
+				{
+					i: '🌰',
+					t: 'Eat Pumpkin Seeds Daily',
+					k: 'nutrition',
+					s: 'Zinc + iron + biotin — powerful combination',
+					d: 'Pumpkin seeds are exceptionally rich in zinc, iron, and biotin — three nutrients directly involved in hair growth and strength. Zinc deficiency alone causes telogen effluvium (heavy hair shedding).',
+					b: [
+						'Zinc prevents and reverses hair shedding',
+						'Iron delivers oxygen to growing follicles',
+						'Biotin supports keratin protein production',
+						'Magnesium reduces scalp inflammation',
+						'Antioxidants protect follicles from damage',
+					],
+					p: 'Eat 2 tablespoons of raw pumpkin seeds daily as a snack. Pumpkin seed oil capsules are also very effective.',
+				},
+				{
+					i: '🧖',
+					t: 'Monthly Scalp Exfoliation',
+					k: 'scalp',
+					s: 'Removes buildup blocking follicle openings',
+					d: 'Product buildup, dead skin cells, and excess sebum block hair follicle openings and prevent healthy growth. Monthly scalp exfoliation removes these blockages and stimulates cell turnover for healthier hair.',
+					b: [
+						'Removes buildup that blocks follicle openings',
+						'Stimulates scalp cell turnover effectively',
+						'Allows better absorption of treatments',
+						'Improves scalp circulation significantly',
+						'Reduces dandruff and scalp congestion permanently',
+					],
+					p: 'Use a scalp scrub with sugar or buy Pilgrim Scalp Scrub. Gently massage in circles focusing on problem areas.',
+				},
+				{
+					i: '🫧',
+					t: 'Clarifying Shampoo Monthly',
+					k: 'scalp',
+					s: 'Deep cleans silicone and product buildup',
+					d: "Regular shampoos can't remove heavy silicone, dry shampoo, and product buildup. A monthly clarifying session deep cleans the scalp, allowing your regular products to work significantly more effectively.",
+					b: [
+						'Removes silicone and all product buildup completely',
+						'Scalp can breathe and function properly again',
+						'Regular products absorb dramatically better afterwards',
+						'Reduces scalp irritation from accumulated buildup',
+						'Completely resets hair to its natural healthy state',
+					],
+					p: 'Use clarifying shampoo only once monthly — overuse strips natural oils. Follow immediately with deep conditioning.',
+				},
+				{
+					i: '💆',
+					t: 'Inversion Method for Growth',
+					k: 'growth',
+					s: '4 min upside down = dramatically increased blood flow',
+					d: 'The inversion method involves hanging your head upside down for 4 minutes daily while massaging the scalp with oil. Increased blood flow to follicles has shown remarkable hair growth results.',
+					b: [
+						'Dramatically increases blood flow to all follicles',
+						'Nutrients and oxygen delivered more efficiently',
+						'Oil massage enhances the blood flow effect',
+						'Many report 1+ inch growth per month',
+						'Completely free with absolutely no tools needed',
+					],
+					p: 'Do NOT do daily for more than 1 week per month. Can cause dizziness. Stop immediately if you feel unwell.',
+				},
+				{
+					i: '🌙',
+					t: 'Overnight Coconut Oil Treatment',
+					k: 'damage',
+					s: 'Only oil that penetrates inside the hair shaft',
+					d: 'Coconut oil is the only oil that penetrates inside the hair shaft (unlike other oils that only coat the surface). Applied before washing, it dramatically reduces the protein loss that occurs during shampooing.',
+					b: [
+						'Uniquely penetrates inside the hair shaft',
+						'Reduces protein loss during washing by up to 70%',
+						'Deeply conditions from within the strand itself',
+						'Anti-microbial lauric acid fights scalp fungus',
+						'Prevents swelling and water damage to hair',
+					],
+					p: 'Apply to hair lengths only (not scalp if oily) the night before washing. Use virgin coconut oil for maximum benefit.',
+				},
+				{
+					i: '🍵',
+					t: 'Green Tea Hair Rinse',
+					k: 'scalp',
+					s: 'EGCG antioxidant inhibits DHT hair loss hormone',
+					d: 'EGCG in green tea has been shown in research to stimulate human hair follicle cells and inhibit the production of DHT — the hormone responsible for androgenic hair loss in both men and women.',
+					b: [
+						'EGCG stimulates hair follicle cell growth directly',
+						'Inhibits DHT production causing male pattern loss',
+						'Powerful antioxidants protect scalp health',
+						'Anti-inflammatory reduces scalp conditions',
+						'Adds shine and reduces sebum overproduction',
+					],
+					p: "Brew 2 green tea bags, let cool completely, pour over hair after conditioning, massage into scalp, don't rinse out.",
+				},
+				{
+					i: '🧁',
+					t: 'Fresh Aloe Vera on Scalp',
+					k: 'scalp',
+					s: 'Proteolytic enzymes repair dead scalp cells',
+					d: 'Fresh aloe vera gel contains proteolytic enzymes that repair dead skin cells on the scalp, unclog follicles, and its alkalizing properties balance scalp pH for optimal hair growth conditions naturally.',
+					b: [
+						'Proteolytic enzymes repair dead scalp cells',
+						'Deeply moisturizes without any greasy residue',
+						'Balances scalp pH to optimal levels',
+						'Reduces dandruff and scalp itching dramatically',
+						'Promotes healthy hair follicle function',
+					],
+					p: 'Apply fresh aloe gel directly from the plant to scalp. Leave 30-60 minutes. Shelf products often lack active enzymes.',
+				},
+				{
+					i: '🌺',
+					t: 'Hibiscus Flower Treatment',
+					k: 'natural',
+					s: 'Traditional Ayurvedic growth remedy — proven effective',
+					d: 'Hibiscus has been used in traditional Ayurvedic medicine for centuries specifically for hair growth. Research confirms it promotes follicular growth and helps in the treatment of alopecia effectively.',
+					b: [
+						'Proven to promote hair follicle growth significantly',
+						'Prevents premature greying naturally',
+						'Conditions scalp and reduces dandruff effectively',
+						'Strengthens hair strands to prevent breakage',
+						'Adds natural tint and incredible shine to dark hair',
+					],
+					p: 'Blend fresh hibiscus flowers with coconut oil, apply as mask for 30 min weekly. Biotique and Khadi have good products.',
+				},
+				{
+					i: '🔄',
+					t: 'Stop Daily Shampooing',
+					k: 'scalp',
+					s: 'Natural oils protect and nourish scalp deeply',
+					d: "Daily shampooing strips the scalp's natural sebum, causing it to overproduce oil as compensation. Washing every 2-3 days allows natural oils to nourish the scalp and hair, dramatically improving hair health.",
+					b: [
+						'Natural sebum nourishes and protects scalp',
+						'Reduces scalp overproduction of oil over time',
+						'Hair becomes less greasy with consistent practice',
+						'Preserves natural hair proteins and moisture',
+						'Significantly reduces scalp dryness and flaking',
+					],
+					p: 'Transition period (2-3 weeks) can be greasy. Use dry shampoo on roots to manage. Body adapts to new schedule.',
+				},
+				{
+					i: '💪',
+					t: 'Get Blood Test for Deficiencies',
+					k: 'nutrition',
+					s: 'Identify the hidden nutritional root cause',
+					d: 'Most hair loss cases have an underlying nutritional cause. Deficiencies in iron, vitamin D, B12, zinc, or folate can all directly cause hair loss. A simple blood test identifies the exact root cause.',
+					b: [
+						'Identifies the exact nutritional cause of hair loss',
+						'Targeted treatment works far better than guessing',
+						'Can completely reverse deficiency-related hair loss',
+						'Reveals multiple hidden deficiencies at once',
+						'Can be done at any Apollo diagnostics center',
+					],
+					p: 'Ask doctor for: CBC, Serum Ferritin, Vitamin D3, B12, Zinc, and Folate levels. Total cost: ₹800-1500 at Apollo.',
+				},
+				{
+					i: '🫚',
+					t: 'Castor Oil for Thickness',
+					k: 'growth',
+					s: 'Ricinoleic acid increases scalp PGE2 growth factor',
+					d: 'Castor oil contains ricinoleic acid which increases prostaglandin E2 production in the scalp, a compound directly linked to hair growth stimulation. Particularly effective for thinning hair and bald patches.',
+					b: [
+						'Ricinoleic acid directly stimulates PGE2 growth factor',
+						'Dramatically thickens fine, visibly thinning hair',
+						'Helps regrow hair in bald or thinning patches',
+						'Antifungal properties eliminate scalp fungus',
+						'Anti-inflammatory reduces chronic scalp conditions',
+					],
+					p: 'Mix with coconut oil (1:3 ratio) as castor oil is very thick. Apply only to problem areas or roots. Rinse thoroughly.',
+				},
+				{
+					i: '🌿',
+					t: 'Bhringraj — King of Hair Herbs',
+					k: 'natural',
+					s: 'Outperforms minoxidil in hair growth studies',
+					d: 'Bhringraj (False Daisy) is considered the king of herbs in Ayurveda for hair health. Modern research confirms it outperforms minoxidil in stimulating hair growth in studies with no reported side effects.',
+					b: [
+						'Outperformed minoxidil in hair growth research',
+						'Rejuvenates and revitalizes weak hair follicles',
+						'Prevents premature greying and hair aging',
+						'Deeply nourishes from root to tip comprehensively',
+						'Anti-inflammatory reduces chronic scalp conditions',
+					],
+					p: 'Use Kesh King or Dabur Bhringraj oil 2-3 times weekly. Warm and apply to scalp, leave overnight for best absorption.',
+				},
+				{
+					i: '🥗',
+					t: 'Eat More Legumes Daily',
+					k: 'nutrition',
+					s: 'Protein + iron + zinc + biotin in one food',
+					d: 'Lentils, chickpeas, and all dals provide protein, iron, zinc, and biotin simultaneously. One of the most comprehensive hair nutrition foods available — and extremely affordable for daily consumption.',
+					b: [
+						'Complete protein source for keratin production',
+						'Iron prevents follicle oxygen starvation',
+						'Zinc maintains follicle cell health',
+						'Biotin directly supports keratin synthesis',
+						'Folate is essential for new hair cell creation',
+					],
+					p: 'Eat dal or lentil soup daily. Pair with vitamin C foods (tomato, lemon) to maximize iron absorption from legumes.',
+				},
+				{
+					i: '🚫',
+					t: 'Avoid Tight Hairstyles',
+					k: 'damage',
+					s: 'Traction alopecia causes permanent follicle damage',
+					d: 'Consistently wearing tight ponytails, braids, or buns creates "traction alopecia" — permanent hair loss from mechanical damage to follicles. The edges and hairline are most vulnerable to this irreversible damage.',
+					b: [
+						'Prevents traction alopecia (permanent follicle damage)',
+						'Reduces hair breakage along the entire shaft',
+						'Relieves scalp tension causing headaches',
+						'Allows damaged follicles to recover and regrow',
+						'Hairline density improves noticeably within weeks',
+					],
+					p: 'Use soft scrunchies instead of elastic bands. Let hair down for at least 8 hours daily. Vary your parting location.',
+				},
+				{
+					i: '🌊',
+					t: 'Protect Hair When Swimming',
+					k: 'damage',
+					s: 'Chlorine destroys hair proteins — protection is easy',
+					d: 'Chlorine in pools aggressively strips natural oils and breaks down protein bonds in hair, causing extensive damage. Salt water also dehydrates hair. Protection is simple, quick, and absolutely essential.',
+					b: [
+						'Prevents chlorine protein bond destruction',
+						'Maintains natural hair oils while swimming',
+						'Reduces extensive post-swim breakage',
+						'Preserves hair color from chlorine fading',
+						'Quick protection takes only 30 seconds',
+					],
+					p: 'Wet hair with fresh water before entering pool (saturated hair absorbs less chlorine). Wear a swim cap for full protection.',
+				},
+				{
+					i: '🫁',
+					t: 'Deep Condition Every 2 Weeks',
+					k: 'damage',
+					s: 'Restores moisture and protein deep in hair shaft',
+					d: 'Regular conditioner only treats the hair surface. A deep conditioning treatment penetrates the hair shaft to restore moisture and protein balance, transforming chronically dry or damaged hair over time.',
+					b: [
+						'Penetrates deep into the hair shaft to restore',
+						'Dramatically improves elasticity reducing breakage',
+						'Restores moisture-protein balance essential for health',
+						'Transforms dry, brittle hair over consistent use',
+						'Makes detangling significantly easier and faster',
+					],
+					p: 'Use Mamaearth Argan Mask or WOW Coconut Hair Mask. Apply heat (shower cap + warm towel) for deeper penetration.',
+				},
+				{
+					i: '⚡',
+					t: 'Exercise for Hair Growth',
+					k: 'growth',
+					s: 'Cardio reduces DHT — the hair loss hormone',
+					d: 'Regular aerobic exercise reduces dihydrotestosterone (DHT) levels — the primary hormone responsible for androgenic hair loss. Exercise also improves scalp circulation, delivering more nutrients to follicles.',
+					b: [
+						'Reduces DHT levels that cause androgenic loss',
+						'Dramatically improves scalp blood circulation',
+						'Lowers cortisol stress hormones causing shedding',
+						'Improves sleep quality which regenerates follicles',
+						'Increases overall nutrient delivery to scalp',
+					],
+					p: '30 minutes of cardio 4 times weekly is ideal. Yoga specifically has shown benefits for scalp circulation and stress.',
+				},
+				{
+					i: '🌟',
+					t: 'Niacinamide Scalp Serum',
+					k: 'growth',
+					s: 'Clinically proven — reduces shedding and increases fullness',
+					d: 'Niacinamide (Vitamin B3) applied topically to the scalp has been shown in clinical studies to improve hair fullness, reduce shedding, and strengthen hair fiber — a powerful evidence-based treatment.',
+					b: [
+						'Clinically shown to reduce hair shedding measurably',
+						'Increases hair fullness and visible volume',
+						'Strengthens hair fiber making it more resilient',
+						'Improves scalp barrier function significantly',
+						'Works synergistically with other hair treatments',
+					],
+					p: "The Ordinary Niacinamide 10% can be used on scalp. Apply 3-4 drops to scalp at night, massage in, don't rinse.",
+				},
+				{
+					i: '🎋',
+					t: 'Bamboo Extract for Silica',
+					k: 'growth',
+					s: 'Highest plant source of silica for hair strength',
+					d: 'Bamboo contains the highest concentration of silica (70%) of any plant source. Silica is essential for collagen synthesis — the structural protein that forms the foundation of strong, thick hair strands.',
+					b: [
+						'Silica directly supports collagen synthesis for hair',
+						'Strengthens hair strand structure significantly',
+						'Reduces brittleness and breakage over time',
+						'Improves nail strength as a beneficial bonus',
+						'Natural silica absorbs better than synthetic supplements',
+					],
+					p: 'Look for Bamboo extract supplements online or take Horsetail herb which also contains very high silica content.',
+				},
+				{
+					i: '🧊',
+					t: 'Scalp Ice Therapy',
+					k: 'scalp',
+					s: 'Reduces inflammation blocking follicles',
+					d: 'Applying ice or a cold compress to the scalp reduces inflammation that can block follicle function. Cold therapy also temporarily constricts blood vessels, causing them to dilate afterward — improving circulation.',
+					b: [
+						'Reduces scalp inflammation blocking follicles',
+						'Vasodilation effect improves circulation post-cooling',
+						'Reduces scalp oiliness very effectively',
+						'Relieves scalp pain and itching immediately',
+						'Works as a refreshing and effective scalp reset',
+					],
+					p: 'Wrap ice in a cloth and apply to scalp for 5-10 min. Alternative: keep your shampoo in the fridge.',
+				},
+				{
+					i: '🫶',
+					t: 'Yoga Poses for Hair Growth',
+					k: 'growth',
+					s: 'Inverted poses dramatically increase scalp blood flow',
+					d: 'Yoga inverted poses (headstand, downward dog, forward fold) dramatically increase blood circulation to the scalp. This delivers more oxygen, nutrients, and growth factors directly to hair follicles consistently.',
+					b: [
+						'Inverted poses dramatically increase scalp blood flow',
+						'Headstand is the most powerful pose for hair',
+						'Reduces stress hormones simultaneously',
+						'Improves overall circulation to entire head',
+						'Free, daily practice shows cumulative results',
+					],
+					p: 'Start with forward fold and downward dog daily for 2-3 minutes each. Build up gradually to shoulder stand.',
+				},
+				{
+					i: '🌻',
+					t: 'Sunflower Seeds for Vitamin E',
+					k: 'nutrition',
+					s: 'Vitamin E — 34% increase in hair growth in studies',
+					d: 'Vitamin E is a powerful antioxidant that protects hair follicle cells from oxidative damage. Studies show Vitamin E supplementation significantly increases hair growth in people experiencing hair loss.',
+					b: [
+						'Powerful antioxidant protects follicle DNA from damage',
+						'Vitamin E study showed 34% increase in hair growth',
+						'Improves scalp circulation when applied topically',
+						'Prevents and repairs oxidative damage to hair',
+						'Adds shine and reduces scalp inflammation',
+					],
+					p: 'Eat a handful of sunflower seeds daily. Vitamin E oil applied directly to scalp also shows excellent results.',
+				},
+				{
+					i: '🔆',
+					t: 'Use Wide-Tooth Comb When Wet',
+					k: 'damage',
+					s: 'Wet hair is 3x more fragile — handle with care',
+					d: 'Wet hair is structurally weaker — it can stretch up to 30% before breaking. Regular brushes create tremendous mechanical damage to wet hair. A wide-tooth comb starting from ends prevents all this damage.',
+					b: [
+						"Prevents breakage during hair's most vulnerable state",
+						'Wide teeth reduce mechanical stress on strands',
+						'Starting from ends prevents knot-related breakage',
+						'Distributes natural oils from root to tip evenly',
+						'Dramatically reduces daily mechanical hair loss',
+					],
+					p: 'Always detangle from the tips first, working upward. Add a leave-in conditioner for easier detangling.',
+				},
+				{
+					i: '🌴',
+					t: 'Coconut Milk Hair Mask',
+					k: 'damage',
+					s: 'Proteins + vitamins B, C, E nourish from within',
+					d: 'Coconut milk is rich in essential proteins, healthy fats, and vitamins B, C, and E that nourish hair follicles from within and coat the hair shaft with a protective layer that reduces breakage and adds shine.',
+					b: [
+						'Rich in proteins that feed and nourish hair follicles',
+						'Fatty acids penetrate and moisturize hair shaft',
+						'Vitamins C and E add antioxidant protection',
+						'Promotes faster hair growth with protein support',
+						'Adds remarkable shine and significantly reduces frizz',
+					],
+					p: 'Apply coconut milk (not water) directly to scalp and hair. Leave for 1-2 hours. Rinse and shampoo gently. Use weekly.',
+				},
+				{
+					i: '🧬',
+					t: 'Saw Palmetto — Natural DHT Blocker',
+					k: 'growth',
+					s: 'Works like finasteride but without side effects',
+					d: 'Saw palmetto is a natural DHT blocker that works through a similar mechanism to finasteride — the prescription hair loss drug — but with significantly fewer side effects. Multiple clinical studies confirm its effectiveness.',
+					b: [
+						'Blocks DHT production causing androgenic loss',
+						'Comparable to prescription treatments in clinical studies',
+						'No significant side effects at normal doses',
+						'Works for both male and female pattern hair loss',
+						'Combines synergistically with other treatments',
+					],
+					p: 'Take 320mg daily as a supplement. Results in 3-6 months. Available on Amazon India and Healthkart.',
+				},
+				{
+					i: '💤',
+					t: 'Sleep 7-9 Hours for Hair Growth',
+					k: 'growth',
+					s: 'Growth hormone released in deep sleep repairs follicles',
+					d: 'Human growth hormone — the primary hormone for cell repair and growth — is primarily released during deep sleep. Insufficient sleep means insufficient growth hormone, directly slowing hair growth and repair.',
+					b: [
+						'Growth hormone in deep sleep repairs follicles',
+						'Immune system strengthened to protect scalp health',
+						'Cortisol levels regulated preventing stress hair loss',
+						'Cell regeneration occurs primarily during sleep',
+						'Melatonin (sleep hormone) also stimulates follicles',
+					],
+					p: 'Set a consistent sleep schedule. Avoid screens 1 hour before bed. Keep room dark and cool for deeper sleep stages.',
+				},
+				{
+					i: '🏃',
+					t: 'Never Crash Diet',
+					k: 'nutrition',
+					s: 'Caloric deficit shocks follicles into shedding phase',
+					d: 'Crash dieting creates a protein and caloric deficit that shocks hair follicles into the telogen (resting/shedding) phase, causing massive hair shedding 2-3 months after the diet. One of the most common sudden hair loss triggers.',
+					b: [
+						'Prevents telogen effluvium from caloric shock',
+						'Maintains protein levels needed for hair production',
+						'Avoids nutrient deficiencies triggering hair loss',
+						"Gradual weight loss doesn't trigger hair shedding",
+						'Sustainable diet maintains long-term hair health',
+					],
+					p: 'Lose weight at maximum 0.5kg per week. Ensure adequate protein (1g per kg body weight) even during weight loss.',
+				},
+			];
+
+			/* FILTERS */
+			const fc = [
+				{ k: 'all', l: 'All', e: '✦' },
+				{ k: 'nutrition', l: 'Nutrition', e: '🥗' },
+				{ k: 'scalp', l: 'Scalp Care', e: '💆' },
+				{ k: 'growth', l: 'Hair Growth', e: '📈' },
+				{ k: 'damage', l: 'Damage Repair', e: '🛡' },
+				{ k: 'natural', l: 'Natural', e: '🌿' },
+			];
+			const fe = document.getElementById('filters');
+			let cf = 'all',
+				cs = '',
+				cm = 0;
+			fc.forEach(f => {
+				const b = document.createElement('button');
+				b.className = 'chip' + (f.k === 'all' ? ' on' : '');
+				b.dataset.f = f.k;
+				b.innerHTML = `<span class="dot"></span>${f.e} ${f.l}`;
+				b.addEventListener('click', () => {
+					document
+						.querySelectorAll('.chip')
+						.forEach(c => c.classList.remove('on'));
+					b.classList.add('on');
+					cf = f.k;
+					rend();
+				});
+				fe.appendChild(b);
+			});
+
+			function rend() {
+				const hg = document.getElementById('hg');
+				const fl = hair.filter(t => {
+					const mf = cf === 'all' || t.k === cf;
+					const ms =
+						t.t.toLowerCase().includes(cs) ||
+						t.s.toLowerCase().includes(cs) ||
+						t.k.toLowerCase().includes(cs);
+					return mf && ms;
+				});
+				document.getElementById('cb').innerHTML =
+					`<span>${fl.length}</span> tips shown`;
+				if (fl.length === 0) {
+					hg.innerHTML = `<div class="no-res"><span>🔍</span>No tips found. Try a different search.</div>`;
+					return;
+				}
+				hg.innerHTML = fl
+					.map(t => {
+						const ri = hair.indexOf(t);
+						return `<div class="hcard" data-aos="fade-up" data-aos-delay="${(ri % 5) * 55}" onclick="om(${ri})"><div class="hc-top"><span class="hc-num">TIP #${String(ri + 1).padStart(2, '0')}</span><span class="hc-icon">${t.i}</span></div><div class="hc-title">${t.t}</div><div class="hc-short">${t.s}</div><div class="hc-footer"><span class="hc-tag">${t.k}</span><button class="hc-btn">Details →</button></div></div>`;
+					})
+					.join('');
+				AOS.refreshHard();
+			}
+			document.getElementById('srch').addEventListener('input', e => {
+				cs = e.target.value.toLowerCase();
+				rend();
+			});
+
+			/* MODAL */
+			function om(idx) {
+				cm = idx;
+				const t = hair[idx];
+				document.getElementById('mi').textContent = t.i;
+				document.getElementById('mn').textContent =
+					`TIP #${String(idx + 1).padStart(2, '0')} OF ${hair.length}`;
+				document.getElementById('mt').textContent = t.k;
+				document.getElementById('mti').textContent = t.t;
+				document.getElementById('ms').textContent = t.s;
+				document.getElementById('md').textContent = t.d;
+				document.getElementById('mtp').textContent = t.p;
+				document.getElementById('mb').innerHTML = t.b
+					.map(b => `<li><div class="bdot"></div>${b}</li>`)
+					.join('');
+				document.getElementById('ov').classList.add('on');
+				document.body.style.overflow = 'hidden';
+				document.getElementById('modal').scrollTop = 0;
+			}
+			function cm2() {
+				document.getElementById('ov').classList.remove('on');
+				document.body.style.overflow = '';
+			}
+			document.getElementById('mc').onclick = cm2;
+			document.getElementById('ov').onclick = e => {
+				if (e.target === document.getElementById('ov')) cm2();
+			};
+			document.getElementById('mp').onclick = () =>
+				om((cm - 1 + hair.length) % hair.length);
+			document.getElementById('mne').onclick = () =>
+				om((cm + 1) % hair.length);
+			document.addEventListener('keydown', e => {
+				const ov = document.getElementById('ov');
+				if (e.key === 'Escape') cm2();
+				if (ov.classList.contains('on')) {
+					if (e.key === 'ArrowRight') om((cm + 1) % hair.length);
+					if (e.key === 'ArrowLeft')
+						om((cm - 1 + hair.length) % hair.length);
+				}
+			});
+			rend();
+		</script>
+	</body>
+</html>
